@@ -31,6 +31,18 @@ const heroSlides = [
     overlay: "linear-gradient(90deg, rgba(2, 58, 86, 0.94) 0%, rgba(2, 58, 86, 0.6) 42%, rgba(2, 58, 86, 0) 66%)",
   },
   {
+    // A finished graphic with its copy baked in. It is shown whole instead of
+    // cropped like the photo slides, so it carries no copy or CTA of its own;
+    // titleLines only names it for the dots and the live region.
+    variant: "banner",
+    eyebrow: "RIC 2026",
+    titleLines: ["Viví la conferencia IA para marca personal e influencia"],
+    highlight: null,
+    image: "/brand/hero/hero-ric-2026.jpg",
+    imageAlt:
+      "Viví la conferencia IA para marca personal e influencia, con Samuel García en el Hotel Intercontinental Managua. Brand Lab en RIC 2026, Regional Investment Connect, con Impact Hub.",
+  },
+  {
     eyebrow: "Branding con propósito",
     titleLines: ["Construyamos", "una marca", "con propósito."],
     highlight: null,
@@ -327,66 +339,98 @@ export function HomeClient() {
                 // alone left five focusable CTAs stacked behind the visible one.
                 {...(heroIndex === idx ? {} : { inert: true })}
               >
-                {idx < mountedSlides ? (
-                  <Image
-                    src={slide.image}
-                    alt={slide.imageAlt}
-                    fill
-                    // The first slide is the LCP element and is preloaded from
-                    // the head. Every other slide is a background download that
-                    // must never compete with it: `preload` and `fetchPriority`
-                    // are mutually exclusive by design.
-                    {...(idx === 0 ? { preload: true } : { fetchPriority: "low" as const })}
-                    sizes="(min-width: 64rem) 100vw, 250vw"
-                    className="hero-img object-cover"
-                    style={{
-                      "--hero-pos-sm": slide.imagePositionMobile,
-                      "--hero-pos-lg": slide.imagePosition,
-                      "--hero-scale-sm": slide.imageScaleMobile,
-                      "--hero-origin-sm": slide.imageScaleOriginMobile,
-                    } as CSSProperties}
-                  />
-                ) : null}
-                <div className="absolute inset-0 hidden lg:block" style={{ background: slide.overlay }} />
-                <div
-                  className="hero-scrim absolute inset-0 lg:hidden"
-                  style={{ "--hero-scrim-shift": slide.imageScrimShiftMobile } as CSSProperties}
-                />
-                <div className="relative z-10 mx-auto flex max-w-[1180px] min-h-[760px] items-end pb-14 gutter lg:min-h-[min(82svh,880px)] lg:items-center lg:pb-0">
-                  <div
-                    className={`max-w-[560px] ${
-                      slide.alignment === "right" ? "ml-auto text-right lg:max-w-[640px]" : "text-left lg:max-w-[820px]"
-                    }`}
-                  >
-                    <div className="rv inline-flex items-center gap-3 rounded-full border border-sky/40 bg-mist/5 px-4 py-2 t-label font-semibold text-sky">
-                      <span className="inline-flex h-2 w-2 rounded-full bg-orange" />
-                      {slide.eyebrow}
-                    </div>
-                    <p className="rv t-display mt-5 text-white lg:mt-7">
-                      {slide.titleLines.map((line) => (
-                        <span key={line} className="block">
-                          {line}
-                        </span>
-                      ))}
-                      {slide.highlight ? <span className="text-orange">{slide.highlight}</span> : null}
-                    </p>
-                    <p
-                      className={`rv mt-4 max-w-[480px] t-lead text-on-dark-soft lg:mt-6 ${
-                        slide.alignment === "right" ? "ml-auto" : ""
-                      }`}
-                    >
-                      {slide.body}
-                    </p>
-                    <div className={`rv mt-7 flex flex-wrap gap-4 lg:mt-10 ${slide.alignment === "right" ? "justify-end" : "justify-start"}`}>
-                      <a
-                        href={slide.ctaHref}
-                        className="btn btn-lg btn-primary-on-light"
+                {slide.variant === "banner" ? (
+                  idx < mountedSlides ? (
+                    <>
+                      {/* A blurred copy of the banner fills whatever the frame
+                          leaves around it — the sides on wide screens, above
+                          and below on a phone — so the gap reads as the
+                          banner's own light, never as an empty bar. */}
+                      <Image
+                        src={slide.image}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="25vw"
+                        fetchPriority="low"
+                        className="scale-110 object-cover blur-2xl"
+                      />
+                      <div className="absolute inset-0 bg-black/35" />
+                      <Image
+                        src={slide.image}
+                        alt={slide.imageAlt}
+                        fill
+                        {...(idx === 0 ? { preload: true } : { fetchPriority: "low" as const })}
+                        sizes="100vw"
+                        quality={92}
+                        className="object-contain"
+                      />
+                    </>
+                  ) : null
+                ) : (
+                  <>
+                    {idx < mountedSlides ? (
+                      <Image
+                        src={slide.image}
+                        alt={slide.imageAlt}
+                        fill
+                        // The first slide is the LCP element and is preloaded from
+                        // the head. Every other slide is a background download that
+                        // must never compete with it: `preload` and `fetchPriority`
+                        // are mutually exclusive by design.
+                        {...(idx === 0 ? { preload: true } : { fetchPriority: "low" as const })}
+                        sizes="(min-width: 64rem) 100vw, 250vw"
+                        className="hero-img object-cover"
+                        style={{
+                          "--hero-pos-sm": slide.imagePositionMobile,
+                          "--hero-pos-lg": slide.imagePosition,
+                          "--hero-scale-sm": slide.imageScaleMobile,
+                          "--hero-origin-sm": slide.imageScaleOriginMobile,
+                        } as CSSProperties}
+                      />
+                    ) : null}
+                    <div className="absolute inset-0 hidden lg:block" style={{ background: slide.overlay }} />
+                    <div
+                      className="hero-scrim absolute inset-0 lg:hidden"
+                      style={{ "--hero-scrim-shift": slide.imageScrimShiftMobile } as CSSProperties}
+                    />
+                    <div className="relative z-10 mx-auto flex max-w-[1180px] min-h-[760px] items-end pb-14 gutter lg:min-h-[min(82svh,880px)] lg:items-center lg:pb-0">
+                      <div
+                        className={`max-w-[560px] ${
+                          slide.alignment === "right" ? "ml-auto text-right lg:max-w-[640px]" : "text-left lg:max-w-[820px]"
+                        }`}
                       >
-                        {slide.ctaLabel}
-                      </a>
+                        <div className="rv inline-flex items-center gap-3 rounded-full border border-sky/40 bg-mist/5 px-4 py-2 t-label font-semibold text-sky">
+                          <span className="inline-flex h-2 w-2 rounded-full bg-orange" />
+                          {slide.eyebrow}
+                        </div>
+                        <p className="rv t-display mt-5 text-white lg:mt-7">
+                          {slide.titleLines.map((line) => (
+                            <span key={line} className="block">
+                              {line}
+                            </span>
+                          ))}
+                          {slide.highlight ? <span className="text-orange">{slide.highlight}</span> : null}
+                        </p>
+                        <p
+                          className={`rv mt-4 max-w-[480px] t-lead text-on-dark-soft lg:mt-6 ${
+                            slide.alignment === "right" ? "ml-auto" : ""
+                          }`}
+                        >
+                          {slide.body}
+                        </p>
+                        <div className={`rv mt-7 flex flex-wrap gap-4 lg:mt-10 ${slide.alignment === "right" ? "justify-end" : "justify-start"}`}>
+                          <a
+                            href={slide.ctaHref}
+                            className="btn btn-lg btn-primary-on-light"
+                          >
+                            {slide.ctaLabel}
+                          </a>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </>
+                )}
               </div>
             ))}
             <div className="absolute inset-x-0 bottom-2 z-20 flex items-center justify-center">
