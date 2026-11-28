@@ -22,6 +22,126 @@ export type Article = {
 /** Newest first — the feed relies on this order. */
 export const articles: Article[] = [
   {
+    slug: "vender-hoy-o-construir-marca-se-pueden-hacer-las-dos",
+    img: "/brand/blog/cover-vender-y-construir.jpg",
+    date: "27 de noviembre de 2026",
+    dateISO: "2026-11-27",
+    readMinutes: 6,
+    cat: "Estrategia de marca",
+    keywords: ["branding para pymes", "construcción de marca", "estrategia de marca", "activación de ventas", "poder de precio"],
+    title: "Vender hoy o construir marca: por cierto, se pueden hacer las dos",
+    excerpt:
+      "Si tenés una pyme, seguramente te dijeron que primero hay que vender y que la marca puede esperar. La evidencia dice que las marcas que crecen **hacen las dos cosas al mismo tiempo**, y en este artículo te explico por qué.",
+    body: [
+      {
+        type: "p",
+        text: "Cada semana converso con dueños de negocio que viven con esa sensación de tener que escoger. Pagar la planilla o invertir en su identidad. Lanzar otra promoción o trabajar en lo que los hace distintos. Es una tensión real, y nace de algo muy humano: la necesidad de resultados que se puedan ver hoy.",
+      },
+      {
+        type: "p",
+        text: "Lo que quiero mostrarte es que esa elección es, en buena parte, un falso dilema. Te comparto cuatro decisiones que parecen opuestas y que en realidad caminan juntas.",
+      },
+      { type: "h2", text: "Por qué sentimos que hay que elegir" },
+      {
+        type: "p",
+        text: "Sentimos que hay que elegir porque las ventas se miden en días y la marca se mide en años. Cuando el flujo de caja aprieta, lo urgente le gana casi siempre a lo importante.",
+      },
+      {
+        type: "p",
+        text: "Esto no le pasa solo a las pymes. En junio de 2026, Gartner reportó que el 84% de las empresas está atrapada en lo que llama un “**brand doom loop**”: invierten poco en medir su marca, no confían en los resultados y por eso reciben todavía menos presupuesto. El estudio encuestó a 426 líderes de marketing.",
+      },
+      {
+        type: "p",
+        text: "El mismo informe encontró que las empresas con una **estrategia de marca** sólida tienen el doble de probabilidades de superar sus metas de crecimiento. La marca, cuando se gestiona con intención, termina empujando las ventas.",
+      },
+      { type: "h2", text: "Dilema 1: vender este mes y construir marca para los próximos diez años" },
+      {
+        type: "p",
+        text: "La investigación más citada sobre este tema recomienda hacer las dos cosas en una proporción cercana a 60:40. Viene de The Long and the Short of It, el estudio que Les Binet y Peter Field publicaron en 2013 con el IPA, basado en su base de datos de casos de efectividad publicitaria.",
+      },
+      {
+        type: "p",
+        text: "El estudio encontró que el mejor resultado aparecía al dividir el esfuerzo en 60% **construcción de marca** y 40% **activación de ventas**. La actualización de 2018 lo ubicó en 62:38, casi igual. La conclusión de los autores fue que la clave está en el balance entre corto y largo plazo.",
+      },
+      {
+        type: "p",
+        text: "Para una pyme esto se traduce en algo sencillo. Cada venta que hacés también deja una impresión en tu cliente. Si esa impresión es coherente con lo que querés significar, hoy vendés y mañana te recuerdan.",
+      },
+      {
+        type: "quote",
+        text: "La cifra exacta importa menos que la idea: ninguna promoción debería salir sin que también diga algo de quién sos.",
+      },
+      { type: "h2", text: "Dilema 2: ser un negocio pequeño y verte profesional" },
+      {
+        type: "p",
+        text: "Verse profesional depende mucho menos del tamaño de tu empresa que del cuidado que ponés en cada **punto de contacto**. Tu cliente forma su percepción de calidad con lo que toca y escucha de vos.",
+      },
+      {
+        type: "p",
+        text: "Pensá en tu WhatsApp de atención, en el empaque que llega a la casa de tu cliente, en cómo respondés un reclamo o en la primera impresión de tu perfil de Instagram. Ninguno de esos momentos necesita un presupuesto de multinacional. Necesitan **coherencia**, que todos digan lo mismo de vos.",
+      },
+      {
+        type: "p",
+        text: "Una marca pequeña tiene incluso una ventaja: puede estar más cerca de su gente y cuidar cada detalle con nombre y apellido. Esa cercanía, bien gestionada, se convierte en profesionalismo.",
+      },
+      { type: "h2", text: "Dilema 3: usar IA y que tu marca se sienta humana" },
+      {
+        type: "p",
+        text: "La IA puede ahorrarte horas, y aun así la gente sigue confiando en lo que siente auténtico. Getty Images reportó en su investigación VisualGPS que el 98% de los consumidores considera que las imágenes y videos auténticos son clave para generar confianza.",
+      },
+      {
+        type: "p",
+        text: "Gartner fue más allá con una predicción publicada a finales de 2023: para 2027, una de cada cinco marcas usará la ausencia de IA en su negocio como un punto de diferenciación. Lo humano se está volviendo un **atributo de marca**.",
+      },
+      {
+        type: "p",
+        text: "La salida es usar la IA en las tareas y cuidar con tus propias manos lo que te define: tu voz, tus historias, tus fotos reales y la forma en que tratás a las personas. La herramienta te da tiempo, y ese tiempo es para estar más cerca de tu gente.",
+      },
+      { type: "h2", text: "Dilema 4: cobrar lo justo y dejar de competir solo por precio" },
+      {
+        type: "p",
+        text: "Cobrar lo justo se vuelve mucho más fácil cuando tu cliente entiende qué te hace distinto. Kantar explicó en julio de 2026 que las marcas con alto **poder de precio** pueden cobrar hasta el doble que las de bajo poder de precio, y que la **diferenciación** es el factor que más lo impulsa.",
+      },
+      {
+        type: "p",
+        text: "Cuando un negocio compite solo por precio, siempre va a aparecer alguien más barato. Cuando tiene una razón clara para ser elegido, el precio deja de ser el único argumento de la conversación.",
+      },
+      {
+        type: "p",
+        text: "El camino empieza por trabajar en lo que te hace único y comunicarlo con constancia. Así tu precio va ganando sentido en la mente de quien te compra, y los ajustes llegan de forma natural.",
+      },
+      { type: "h2", text: "Cómo empezar a hacer las dos esta semana" },
+      {
+        type: "p",
+        text: "No necesitás un gran presupuesto para empezar. Estos pasos te ayudan a vender hoy mientras construís tu marca:",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Escribí en una frase por qué te eligen. Preguntale a tres clientes recientes y anotá las palabras que repiten.",
+          "Revisá tus puntos de contacto. WhatsApp, empaque, redes y atención deberían sonar y verse como la misma marca.",
+          "Dale identidad a cada promoción. Que tu próxima oferta también cuente algo de tu propósito o de tu historia.",
+          "Usá la IA para lo operativo. Guardá tu voz, tus fotos reales y tus historias para lo que te representa.",
+          "Definí tu diferencia antes de bajar precios. Si un cliente compara solo por precio, preguntate qué no le estás contando.",
+        ],
+      },
+      { type: "h2", text: "Por cierto, se pueden hacer las dos" },
+      {
+        type: "p",
+        text: "**Construir marca** es la forma en que tus ventas de hoy se convierten en la confianza de mañana. Cada decisión que tomás con intención suma a esa historia que tus clientes van a recordar.",
+      },
+      {
+        type: "p",
+        text: "En Brand Lab acompañamos a pymes y emprendedores a encontrar ese equilibrio, con estrategia y con el corazón puesto en las personas. Si querés que tu marca venda hoy y crezca mañana, agendá tu sesión en brandlabni.com.",
+      },
+      {
+        type: "p",
+        text: "Y contame, ¿cuál de estos cuatro dilemas es el que más vivís en tu negocio?",
+      },
+    ],
+  },
+  {
     slug: "deja-de-abrir-locales-construye-marcas",
     img: "/brand/blog/cover-balde-roto.jpg",
     date: "23 de octubre de 2026",
