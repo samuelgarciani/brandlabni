@@ -16,6 +16,35 @@ import { SiteHeader } from "@/components/site-header";
 
 const heroSlides = [
   {
+    eyebrow: "Viví la conferencia",
+    // The event's logo lockup, drawn by the page rather than baked into the
+    // photo: it stays crisp and white, lines up with the copy, and survives the
+    // phone crop. Exported white-on-transparent at 2x from the Canva design.
+    logos: {
+      src: "/brand/hero/ric-2026-logos.png",
+      alt: "Brand Lab, RIC 2026 Regional Investment Connect e Impact Hub",
+      width: 484,
+      height: 64,
+    },
+    titleLines: ["IA para"],
+    highlight: "marca personal",
+    titleAfter: "e influencia",
+    body: "Samuel García en RIC 2026 · Regional Investment Connect, en el Hotel Intercontinental Managua.",
+    ctaLabel: "Agenda una sesión",
+    ctaHref: "#contacto",
+    image: "/brand/hero/hero-ric-2026-fondo.jpg",
+    imageAlt: "Samuel García sobre el fondo neón de RIC 2026",
+    // The face sits mid-frame, so the phone zoom is anchored at the bottom to
+    // lift it clear of the headline.
+    imageScaleMobile: "1.1",
+    imageScaleOriginMobile: "right bottom",
+    imagePosition: "right top",
+    imagePositionMobile: "94% center",
+    alignment: "left",
+    // Same veil as the other slides, in the artwork's own indigo.
+    overlay: "linear-gradient(90deg, rgba(1, 6, 37, 0.8) 0%, rgba(1, 6, 37, 0.45) 42%, rgba(1, 6, 37, 0) 66%)",
+  },
+  {
     eyebrow: "Brand Strategist · Fundador",
     titleLines: ["Una marca fuerte", "no grita."],
     highlight: "Tiene significado.",
@@ -29,30 +58,6 @@ const heroSlides = [
     imagePositionMobile: "90% center",
     alignment: "left",
     overlay: "linear-gradient(90deg, rgba(2, 58, 86, 0.94) 0%, rgba(2, 58, 86, 0.6) 42%, rgba(2, 58, 86, 0) 66%)",
-  },
-  {
-    eyebrow: "Viví la conferencia",
-    titleLines: ["IA para"],
-    highlight: "marca personal",
-    titleAfter: "e influencia",
-    body: "Samuel García en RIC 2026 · Regional Investment Connect, en el Hotel Intercontinental Managua.",
-    ctaLabel: "Agenda una sesión",
-    ctaHref: "#contacto",
-    image: "/brand/hero/hero-ric-2026-fondo.jpg",
-    imageAlt: "Samuel García sobre el fondo de RIC 2026, con los logos de Brand Lab, RIC 2026 e Impact Hub",
-    // The face sits mid-frame, so the phone zoom is anchored at the bottom to
-    // lift it clear of the headline.
-    imageScaleMobile: "1.1",
-    imageScaleOriginMobile: "right bottom",
-    imagePosition: "right top",
-    imagePositionMobile: "94% center",
-    alignment: "left",
-    // The artwork is already dark and carries the event logos top-left, so the
-    // veil is light (and in the artwork's own indigo) to keep them visible.
-    overlay: "linear-gradient(90deg, rgba(1, 6, 37, 0.3) 0%, rgba(1, 6, 37, 0.12) 40%, rgba(1, 6, 37, 0) 62%)",
-    // The logo row scales with the viewport width (the image is cropped to the
-    // full width on desktop), so the copy is pushed below it by the same unit.
-    contentClassName: "lg:pt-[13vw]",
   },
   {
     eyebrow: "Branding con propósito",
@@ -376,14 +381,26 @@ export function HomeClient() {
                   className="hero-scrim absolute inset-0 lg:hidden"
                   style={{ "--hero-scrim-shift": slide.imageScrimShiftMobile } as CSSProperties}
                 />
-                <div
-                  className={`relative z-10 mx-auto flex max-w-[1180px] min-h-[760px] items-end pb-14 gutter lg:min-h-[min(82svh,880px)] lg:items-center lg:pb-0 ${slide.contentClassName ?? ""}`}
-                >
+                <div className="relative z-10 mx-auto flex max-w-[1180px] min-h-[760px] items-end pb-14 gutter lg:min-h-[min(82svh,880px)] lg:items-center lg:pb-0">
                   <div
                     className={`max-w-[560px] ${
                       slide.alignment === "right" ? "ml-auto text-right lg:max-w-[640px]" : "text-left lg:max-w-[820px]"
                     }`}
                   >
+                    {slide.logos ? (
+                      // On a phone the copy sits low over the photo, so the
+                      // lockup moves to the top of the frame, above the head.
+                      // On desktop it heads the copy column.
+                      <Image
+                        src={slide.logos.src}
+                        alt={slide.logos.alt}
+                        width={slide.logos.width}
+                        height={slide.logos.height}
+                        quality={90}
+                        loading="eager"
+                        className="absolute left-[22px] top-5 block h-9 w-auto sm:left-10 lg:static lg:mb-8 lg:h-16"
+                      />
+                    ) : null}
                     <div className="rv inline-flex items-center gap-3 rounded-full border border-sky/40 bg-mist/5 px-4 py-2 t-label font-semibold text-sky">
                       <span className="inline-flex h-2 w-2 rounded-full bg-orange" />
                       {slide.eyebrow}
