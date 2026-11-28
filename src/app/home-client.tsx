@@ -99,8 +99,8 @@ const heroSlides = [
     highlight: null,
     body:
       "Artículos de marca, vivencias reales y educación para construir marcas con propósito y humanas. Bienvenido a BlogBrand.",
-    ctaLabel: "Explorar BlogBrand",
-    ctaHref: "/blog",
+    ctaLabel: "Agenda una sesión",
+    ctaHref: "#contacto",
     image: "/brand/hero/hero-blog.jpg",
     imageScaleMobile: "1.15",
     imageScaleOriginMobile: "right bottom",
