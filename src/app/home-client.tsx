@@ -978,7 +978,6 @@ export function HomeClient() {
           { label: "Talks", href: "#talks" },
           { label: "Blog Brand", href: "/blog" },
           { label: "Galería de Eventos", href: "/eventos" },
-          { label: "Patrocinio", href: "/patrocinio" },
         ]}
         trailing={<span>Centroamérica</span>}
       />

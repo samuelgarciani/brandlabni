@@ -45,7 +45,6 @@ export const exploreLinks: SiteLink[] = [
   { label: "Talks", href: "/#talks" },
   { label: "Blog Brand", href: "/blog" },
   { label: "Galería de Eventos", href: "/eventos" },
-  { label: "Patrocinio", href: "/patrocinio" },
 ];
 
 export const contactLinks: SiteLink[] = [
