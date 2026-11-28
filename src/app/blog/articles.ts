@@ -142,6 +142,100 @@ export const articles: Article[] = [
     ],
   },
   {
+    slug: "las-marcas-con-las-que-sonas-trabajar-si-llegan",
+    img: "/brand/blog/cover-las-marcas-si-llegan.jpg",
+    date: "18 de noviembre de 2026",
+    dateISO: "2026-11-18",
+    readMinutes: 5,
+    cat: "Vivencias de marca",
+    keywords: ["marca personal", "emprendimiento", "construcción de marca", "boca a boca", "Brand Lab"],
+    title: "Al final, las marcas con las que soñás trabajar sí llegan",
+    excerpt:
+      "Un día me hice una pregunta que me cambió el rumbo: si llevo años usando mi talento para vender marcas que no son mías, **¿por qué no hago lo mismo con la mía?**",
+    body: [
+      {
+        type: "p",
+        text: "Así empezó Brand Lab. Hoy te quiero contar lo que viví para lanzarlo, porque sé que muchos emprendedores están justo en ese punto en el que la idea es grande, las dudas también, y todavía nadie ha dicho que sí.",
+      },
+      { type: "h2", text: "Primero tu marca personal, porque la confianza se transfiere" },
+      {
+        type: "p",
+        text: "Antes de que Brand Lab tuviera nombre, ya había personas que me conocían por mi trabajo. Años vendiendo marcas de otros y clientes que vieron cómo me tomaba en serio cada proyecto que me confiaban. Cuando lancé el mío, esa historia viajó conmigo.",
+      },
+      { type: "p", text: "Quiero que tengás esto muy presente si estás por emprender:" },
+      { type: "quote", text: "La gente confía primero en personas y después en logotipos." },
+      {
+        type: "p",
+        text: "Tu marca comercial nace sin historial ni casos de éxito, así que la confianza inicial la pone tu nombre. Por eso te recomiendo trabajar tu **marca personal** antes, o al menos al mismo tiempo. Mostrá lo que sabés hacer y contá cómo pensás, porque el día que toqués una puerta con tu proyecto, lo primero que van a evaluar es si pueden creerte.",
+      },
+      { type: "h2", text: "La constancia: más de 10 puertas y respuestas que nunca llegaron" },
+      {
+        type: "p",
+        text: "Esta es la parte con la que más me identifico, y creo que muchos emprendedores se van a ver reflejados aquí.",
+      },
+      {
+        type: "p",
+        text: "Toqué la puerta de más de 10 grandes empresas. A algunas ni siquiera llegué a que me leyeran el correo, otras vieron el chat y nunca respondieron, y hubo quienes me dijeron \"lo revisamos y te respondemos\", una respuesta que todavía estoy esperando.",
+      },
+      {
+        type: "p",
+        text: "Te confieso que cada silencio pesa. Uno empieza a preguntarse si la idea es tan buena como creía o si llegó en el momento equivocado. Con el tiempo entendí que un silencio solo significa que esa puerta, ese día, no se abrió. La **constancia** consiste en seguir tocando con la misma convicción del primer correo, ajustando lo que haya que ajustar, sin dejar que el miedo decida por vos.",
+      },
+      { type: "h2", text: "Dos marcas que significan algo en mi vida" },
+      {
+        type: "p",
+        text: "En medio de todo eso, había dos marcas en las que nunca perdí la fe, porque las llevo conectadas a momentos muy míos.",
+      },
+      {
+        type: "p",
+        text: "**Fuente Pura** me acompañó en mi proceso de cambio físico, en esos días en los que la disciplina se construye a sorbos y a base de constancia. **BAC** estuvo presente cuando adquirí mi carro, un logro que para mí tiene mucho significado. Cada una cumplió su propósito en mi vida y fue fiel a ese propósito, y por eso las admiro desde hace años.",
+      },
+      {
+        type: "p",
+        text: "Cuando pensaba con quién quería empezar Brand Lab, siempre volvía a ellas. Quería trabajar con marcas que yo mismo pudiera recomendar desde mi propia experiencia.",
+      },
+      { type: "h2", text: "Cómo llegó el sí" },
+      {
+        type: "p",
+        text: "Con BAC y con Fuente Pura fue literalmente una venta. No tenía un solo contacto dentro de ninguna de las dos, así que empecé a investigar en LinkedIn y en Google quiénes eran las personas a las que les podía presentar mi propuesta. En esos días me sentía como Will Smith en En busca de la felicidad, tocando puertas con más fe que certezas, y cuando por fin di con los números y los correos, dije eureka.",
+      },
+      {
+        type: "p",
+        text: "Empecé a enviar correos y la ansiedad me mataba cada vez que pasaban los días sin respuesta. Hasta que un día llegó: \"Queremos escucharte, nos parece interesante tu propuesta, tengamos una reunión\". Yo no lo podía creer y pensé: ¿en serio?, ¿cómo así?",
+      },
+      {
+        type: "p",
+        text: "Tuvimos esas sesiones y ahí defendí mi tesis y mi metodología. Después llegó ese momento que nunca voy a olvidar, cuando me dijeron \"sí, ahí estaremos\". Una lágrima rodó por mi mejilla, porque en ese sí estaban todos los correos sin respuesta y todas las veces que decidí no rendirme.",
+      },
+      { type: "h2", text: "Las marcas que crecen son las que significan algo" },
+      {
+        type: "p",
+        text: "Esa experiencia me confirmó una teoría que vengo sosteniendo hace tiempo: las marcas que crecen son las que logran tener un significado en nuestra vida. Cuando una marca cumple lo que promete en un momento importante para nosotros, la recomendamos sin que nadie nos lo pida. Somos personas comunes contando nuestra vivencia y nuestra satisfacción, y ese **boca a boca** termina pesando más que muchos anuncios.",
+      },
+      {
+        type: "p",
+        text: "Los datos lo respaldan. En su estudio global de confianza en la publicidad de 2015, Nielsen encontró que el 83 % de las personas confía total o parcialmente en las recomendaciones de amigos y familiares. Por eso insisto tanto en que **construir marca es construir significado**, porque eso es lo que convierte a un cliente satisfecho en alguien que habla bien de vos.",
+      },
+      { type: "h2", text: "Atrevete: creí, lo vendí y dijeron que sí" },
+      {
+        type: "p",
+        text: "Vuelvo a aquella pregunta que me cambió el rumbo: si hoy uso mi talento para vender marcas que no son mías, ¿por qué no hago lo mismo con la mía?",
+      },
+      {
+        type: "p",
+        text: "Así que me atreví, y hoy BAC y Fuente Pura son parte del inicio de esta gran marca, algo que me llena de gratitud cada vez que lo pienso.",
+      },
+      {
+        type: "p",
+        text: "Si estás en ese punto en el que nadie responde todavía, te lo digo desde mi experiencia: confiá en tu proyecto y retate a venderlo con el mismo convencimiento que pondrías en el de cualquier cliente. Vamos, sí se puede, hacelo y atrevete, porque al final las marcas con las que soñás trabajar sí llegan.",
+      },
+      {
+        type: "p",
+        text: "Si querés construir una marca con significado, te espero en brandlabni.com.",
+      },
+    ],
+  },
+  {
     slug: "deja-de-abrir-locales-construye-marcas",
     img: "/brand/blog/cover-balde-roto.jpg",
     date: "23 de octubre de 2026",
