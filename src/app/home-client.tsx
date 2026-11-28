@@ -68,9 +68,11 @@ const heroSlides = [
       "Estrategia, percepción y humanidad conectadas en un solo sistema — para que tu marca signifique algo y deje de competir por precio.",
     ctaLabel: "Agenda una sesión",
     ctaHref: "#contacto",
-    image: "/brand/hero/hero-2.jpg",
+    // Same light pattern backdrop as before, with the new portrait cut out and
+    // set in the old one's place, so the crops below still frame the face.
+    image: "/brand/hero/hero-proposito-2026.jpg",
     imageScaleMobile: "1.28",
-    imageAlt: "Samuel García en una sesión estratégica",
+    imageAlt: "Samuel García, estratega de marca, con saco azul",
     imagePosition: "left center",
     imagePositionMobile: "10% center",
     alignment: "right",
