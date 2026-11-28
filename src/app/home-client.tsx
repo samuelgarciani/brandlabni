@@ -46,13 +46,14 @@ const heroSlides = [
   },
   {
     eyebrow: "Brand Strategist · Fundador",
-    titleLines: ["Una marca fuerte", "no grita."],
-    highlight: "Tiene significado.",
-    body:
-      "Soy Samuel. Ayudo a empresas y emprendedores a construir marcas con significado, claridad y dirección estratégica — para dejar de competir por precio.",
+    titleLines: ["Todo lo que hago", "por tu marca,"],
+    highlight: "en un solo lugar.",
+    body: "brandlabni.com",
     ctaLabel: "Agenda una sesión",
     ctaHref: "#contacto",
-    image: "/brand/hero/hero-bg.jpg",
+    // Same pattern backdrop as before, with the new portrait cut out and set
+    // in the old one's place, so the crops below still frame the face.
+    image: "/brand/hero/hero-samuel-2026.jpg",
     imageAlt: "Samuel García, estratega de marca",
     imagePosition: "right top",
     imagePositionMobile: "90% center",
