@@ -108,6 +108,7 @@ const pressLinks = [
 const navLinks = [
   { label: "Lo que fue", href: "#resumen" },
   { label: "Galería", href: "#galeria" },
+  { label: "Lab RIC 2026", href: "/eventos/ric-2026" },
   { label: "Blog Brand", href: "/blog" },
   { label: "Volver al sitio", href: "/", back: true },
 ];

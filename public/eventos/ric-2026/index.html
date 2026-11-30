@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu marca, amplificada con IA · Brand Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Brand Lab, sabio + creador: claro, humano, estratégico, sin humo.
+   IDEA: un cuaderno de laboratorio de marca: primero se analiza la esencia, después se amplifica.
+   PICTURE: el megáfono de la IA que amplifica el ADN de marca; luego el generador funcionando.
+   COLOUR and TYPE: navy #023047 dominante, naranja #FB8501 acento, azul #219EBC apoyo; Montserrat 900/500.
+   LAYOUT: banda navy de héroe, laboratorio (generador) al centro, biblioteca de prompts, consejos, cierre navy. */
+:root{color-scheme:light dark;--navy:#023047;--orange:#FB8501;--blue:#219EBC;--sky:#8ECAE6;--amber:#FFB703;
+--bg:light-dark(#ffffff,#011a27);--soft:light-dark(#eef6fa,#032838);--ink:light-dark(#023047,#e8f3f8);--muted:light-dark(#3d5c6b,#a9c6d4);--line:light-dark(#cfe3ec,#0c4258);--field:light-dark(#ffffff,#02202f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.kick{color:var(--orange);font-weight:800;font-size:14px;margin-bottom:10px}
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p{color:#d7ebf4;font-size:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,56px)}
+.top img{height:44px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}
+.top nav a{text-decoration:none;color:#d7ebf4}.top nav a:hover{color:var(--orange)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--orange);color:var(--navy);font:800 16px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff66}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.fig{position:relative;min-height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pulse{transform-origin:center;animation:p 3.2s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.8}}
+/* three questions */
+.q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.q{background:var(--soft);border-radius:18px;padding:24px}
+.q b{display:block;font-size:44px;font-weight:900;color:var(--orange);line-height:1}
+.q h3{margin-top:10px}
+.q p{color:var(--muted);margin:0}
+/* lab */
+.lab{background:var(--soft)}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:24px;align-items:start}
+.panel{background:var(--bg);border-radius:20px;padding:clamp(18px,3vw,30px);border:1px solid var(--line)}
+label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
+label small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+input,textarea,select{width:100%;font:16px Montserrat,Arial,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:76px;resize:vertical}
+.ais{display:flex;flex-wrap:wrap;gap:8px}
+.ais button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:700 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.ais button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .ais button[aria-pressed=true]{background:var(--orange);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ais button[aria-pressed=true]{background:var(--orange);color:var(--navy);border-color:var(--orange)}}
+.out{margin-bottom:22px}
+.outhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.outhead h3{margin:0;font-size:18px}
+.copy{min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--orange);color:var(--navy);font:800 14px Montserrat,Arial,sans-serif;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;background:var(--navy);color:#e8f3f8;border-radius:14px;padding:16px;font:14px/1.6 Montserrat,Arial,sans-serif}
+.where{font-size:14px;color:var(--muted);margin:8px 0 0}
+.note{font-size:13px;color:var(--muted)}
+/* library */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:20px 0}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card pre{font-size:13.5px}
+.card .copy{align-self:flex-start}
+/* tips */
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.tip{border-top:4px solid var(--blue);padding-top:16px}
+.tip p{color:var(--muted);margin:0;font-size:15px}
+/* close */
+.close{background:var(--navy);color:#fff}
+.close .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.close p{color:#d7ebf4}
+.task{background:#ffffff12;border-radius:20px;padding:24px}
+.task h3{color:var(--amber)}
+.big{font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.25;color:#fff;margin:0 0 14px}
+footer{background:#011f2e;color:#a9c6d4;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{height:36px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--orange);color:var(--navy);font-weight:800;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media(max-width:900px){.hero .wrap,.labgrid,.close .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:280px}.tips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.q3,.lib,.tips{grid-template-columns:minmax(0,1fr)}.top nav{display:none}.fig{min-height:230px}}
+
+/* registro de entrada */
+.gate{position:fixed;inset:0;z-index:50;background:var(--navy);color:#fff;overflow-y:auto;display:flex;justify-content:center;padding:clamp(20px,4vw,56px) 16px}
+.gate[hidden]{display:none}
+.gbox{width:100%;max-width:560px;margin:auto 0}
+.gbox img{height:56px;margin-bottom:28px}
+.gbox h2{font-size:clamp(28px,4vw,40px)}
+.gbox p{color:#d7ebf4}
+.gbox label{color:#fff}
+.gbox input{background:#fff;color:#023047;border-color:#ffffff33}
+.gcheck{display:flex;gap:12px;align-items:flex-start;margin:20px 0 8px;font-size:14px;color:#d7ebf4;font-weight:500}
+.gcheck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#FB8501}
+.gerr{color:#FFB703;font-weight:700;font-size:14px;min-height:20px;margin:8px 0}
+.gbox .btn{width:100%;margin-top:8px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+body.locked{overflow:hidden}
+.gtabs{display:flex;gap:8px;background:#ffffff14;border-radius:999px;padding:6px;margin:8px 0 20px}
+.gtabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:#d7ebf4;font:800 15px Montserrat,Arial,sans-serif;cursor:pointer}
+.gtabs button[aria-selected=true]{background:#FB8501;color:#023047}
+.gpane[hidden]{display:none}
+.glink{background:none;border:0;color:#FFB703;font:700 14px Montserrat,Arial,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+
+</style>
+</head>
+<body class="locked">
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+  <form class="gbox" id="gform" novalidate>
+    <img src="/eventos/ric-2026/img/lockup_white.png" alt="Brand Lab">
+    <div class="kick">Laboratorio Brand Lab · RIC 2026</div>
+    <h2 id="gtitle">Bienvenido al laboratorio</h2>
+    <p>Regístrate una sola vez para acceder al generador de ADN de marca, los prompts y las plantillas.</p>
+    <div class="gtabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-gt="nuevo">Soy nuevo</button>
+      <button type="button" role="tab" aria-selected="false" data-gt="volver">Ya me registré</button>
+    </div>
+    <div class="gpane" id="gp-nuevo">
+    <label for="g-nombre">Nombre completo</label>
+    <input id="g-nombre" autocomplete="name" required>
+    <label for="g-correo">Correo electrónico</label>
+    <input id="g-correo" type="email" autocomplete="email" required>
+    <label for="g-tel">Teléfono o WhatsApp</label>
+    <input id="g-tel" type="tel" autocomplete="tel" placeholder="Ej. +505 8888 8888" required>
+    <label for="g-neg">Nombre de tu negocio o idea de negocio</label>
+    <input id="g-neg" required>
+    <input class="hp" id="g-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="gcheck"><input type="checkbox" id="g-ok"> Acepto que Brand Lab guarde mis datos para enviarme contenido y novedades sobre marca. Puedo pedir que los borren cuando quiera.</label>
+    </div>
+    <div class="gpane" id="gp-volver" hidden>
+    <label for="g-login">Tu correo registrado</label>
+    <input id="g-login" type="email" autocomplete="email">
+    </div>
+    <p class="gerr" id="gerr" role="alert"></p>
+    <button class="btn" type="submit" id="gbtn">Entrar al laboratorio</button>
+  </form>
+</div>
+
+<header class="hero band">
+  <div class="wrap" style="display:block">
+    <div class="top">
+      <img src="/eventos/ric-2026/img/lockup_white.png" alt="Brand Lab" style="height:64px">
+      <nav aria-label="Secciones">
+        <a href="#marca">Primero la marca</a><a href="#laboratorio">Laboratorio</a><a href="#prompts">Prompts</a><a href="#consejos">Consejos</a>
+      </nav>
+    </div>
+    <div class="wrap" style="padding:0">
+      <div>
+        <div class="kick">Laboratorio Brand Lab · RIC 2026</div>
+        <h1>Tu marca, amplificada con IA, sin perder tu esencia</h1>
+        <p>La inteligencia artificial funciona como un megáfono: amplifica lo que le das. Aquí defines tu ADN de marca, lo conviertes en instrucciones para tu IA y te llevas los prompts para escuchar a tu cliente, generar ideas y crear contenido que suene a ti.</p>
+        <div class="ctas">
+          <a class="btn" href="#laboratorio">Crear mi ADN de marca</a>
+          <a class="btn ghost" href="https://brandlabni.com/" target="_blank" rel="noopener">Conocer Brand Lab</a>
+        </div>
+      </div>
+      <div class="fig" aria-hidden="true">
+        <svg viewBox="0 0 520 380" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#219EBC"/><stop offset="1" stop-color="#8ECAE6"/></linearGradient>
+            <linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#FB8501"/><stop offset="1" stop-color="#FFB703"/></linearGradient>
+          </defs>
+          <circle cx="130" cy="190" r="104" fill="#ffffff10"/>
+          <image href="/eventos/ric-2026/img/isotipo_white.png" x="72" y="122" width="116" height="132"/>
+          <text x="130" y="330" fill="#d7ebf4" font-family="Montserrat,Arial" font-weight="700" font-size="16" text-anchor="middle">Tu esencia</text>
+          <path d="M250 165 L345 120 L345 260 L250 215 Z" fill="url(#g2)"/>
+          <rect x="226" y="165" width="28" height="50" rx="6" fill="#FFB703"/>
+          <path d="M345 120 L345 260" stroke="#023047" stroke-width="4" opacity=".25"/>
+          <text x="296" y="300" fill="#d7ebf4" font-family="Montserrat,Arial" font-weight="700" font-size="16" text-anchor="middle">La IA</text>
+          <g fill="none" stroke-linecap="round" stroke-width="7">
+            <path class="pulse" d="M372 150 Q392 190 372 230" stroke="url(#g1)"/>
+            <path class="pulse" style="animation-delay:.4s" d="M402 125 Q437 190 402 255" stroke="url(#g1)"/>
+            <path class="pulse" style="animation-delay:.8s" d="M432 100 Q482 190 432 280" stroke="url(#g1)"/>
+          </g>
+          <text x="440" y="330" fill="#d7ebf4" font-family="Montserrat,Arial" font-weight="700" font-size="16" text-anchor="middle">Tu voz, más lejos</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="marca">
+  <div class="wrap">
+    <div class="kick">Antes de hablar de IA, hablemos de marca</div>
+    <h2>Toda marca que significa algo responde tres preguntas</h2>
+    <p>Si no tienes estas respuestas, la IA no tiene nada que amplificar y te devuelve contenido que podría ser de cualquiera. Con ellas, te devuelve algo que suena a ti.</p>
+    <div class="q3">
+      <div class="q"><b>1</b><h3>¿Quién eres?</h3><p>Qué haces y qué te hace diferente. La historia, el método o la convicción que nadie más puede contar igual.</p></div>
+      <div class="q"><b>2</b><h3>¿Para quién existes?</h3><p>La persona concreta a la que le hablas, qué le preocupa y qué espera de ti antes de comprarte.</p></div>
+      <div class="q"><b>3</b><h3>¿Cómo quieres que te sientan?</h3><p>La emoción que debe quedar después de cada interacción. Eso define tu tono y las palabras que nunca usarías.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band lab" id="laboratorio">
+  <div class="wrap">
+    <div class="kick">El laboratorio</div>
+    <h2>Arma tu ADN de marca y llévatelo a tu IA</h2>
+    <p>Completa los campos, elige la IA que usas y copia los resultados. Lo que escribes se queda solo en tu navegador.</p>
+    <div class="labgrid">
+      <form class="panel" id="f" autocomplete="off">
+        <label for="name">Nombre de tu marca o negocio</label>
+        <input id="name" placeholder="Ej. Pastelería Dulce Abuela">
+        <label for="what">¿Qué haces?<small>En una frase sencilla.</small></label>
+        <textarea id="what" placeholder="Ej. Pasteles caseros con recetas de familia, hechos a mano en Managua."></textarea>
+        <label for="who">¿Para quién existes?</label>
+        <textarea id="who" placeholder="Ej. Familias que celebran en casa y quieren algo especial sin complicarse."></textarea>
+        <label for="feel">¿Cómo quieres que te sientan?</label>
+        <input id="feel" placeholder="Ej. Cercanos, cálidos y de confianza.">
+        <label for="tone">¿Cómo hablas?<small>Tu tono de voz.</small></label>
+        <input id="tone" placeholder="Ej. Sencillo, con cariño, frases cortas, sin exagerar.">
+        <label for="never">Palabras que nunca usarías</label>
+        <input id="never" placeholder="Ej. el mejor del mercado, calidad premium, no te lo pierdas">
+        <label for="diff">¿Qué te hace diferente?</label>
+        <textarea id="diff" placeholder="Ej. Cada receta tiene una historia familiar detrás."></textarea>
+        <label for="pillars">Tus 3 pilares de contenido<small>Temas que te pertenecen, separados por coma.</small></label>
+        <input id="pillars" placeholder="Ej. Nuestras recetas y su historia, tips para celebrar, momentos de clientes">
+        <label>¿Con qué IA trabajas?</label>
+        <div class="ais" id="ais">
+          <button type="button" data-ai="chatgpt" aria-pressed="true">ChatGPT</button>
+          <button type="button" data-ai="claude" aria-pressed="false">Claude</button>
+          <button type="button" data-ai="gemini" aria-pressed="false">Gemini</button>
+          <button type="button" data-ai="otra" aria-pressed="false">Otra</button>
+        </div>
+        <p class="note" style="margin-top:14px">El ejemplo de la pastelería aparece mientras los campos estén vacíos.</p>
+      </form>
+      <div class="panel" id="results" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prompts">
+  <div class="wrap">
+    <div class="kick">Biblioteca de prompts</div>
+    <h2>Preguntas para trabajar tu marca con IA, paso a paso</h2>
+    <p>Úsalos dentro del proyecto donde pegaste tu ADN. Cambia lo que está entre corchetes por tu caso.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="lib" id="lib"></div>
+  </div>
+</section>
+
+<section class="band lab" id="consejos">
+  <div class="wrap">
+    <div class="kick">Consejos de Brand Lab</div>
+    <h2>Seis ideas para que la IA sume a tu marca</h2>
+    <div class="tips" id="tips"></div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap">
+    <div>
+      <div class="kick">Para esta semana</div>
+      <p class="big">Si tu negocio cerrara mañana, ¿qué extrañarían de verdad tus clientes?</p>
+      <p>Eso que extrañarían es tu marca, y es lo que la IA tiene que amplificar. Hoy hiciste la versión rápida. Un sistema de marca completo va mucho más profundo, y ahí es donde la marca deja de ser un post y se vuelve un activo para tu negocio.</p>
+      <div class="ctas">
+        <a class="btn" href="https://brandlabni.com/" target="_blank" rel="noopener">Visitar brandlabni.com</a>
+        <a class="btn ghost" href="https://www.instagram.com/brandlab_bysamuel/" target="_blank" rel="noopener">Seguir en Instagram</a>
+      </div>
+    </div>
+    <div class="task">
+      <h3>Tu tarea de laboratorio</h3>
+      <p>1. Escribe en una frase por qué tus clientes te eligen.</p>
+      <p>2. Pregúntaselo a tres clientes reales.</p>
+      <p style="margin:0">3. Si sus respuestas cambian tu frase, actualiza tu ADN de marca en tu proyecto de IA. La mejor información para tu IA es la verdad contada por quien vive tu marca.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <img src="/eventos/ric-2026/img/wordmark_tagline_white.png" alt="Brand Lab. We don't sell, we mean!">
+    <div>Samuel García · Fundador de Brand Lab · <a href="https://www.linkedin.com/in/samuel-garc%C3%ADa-2020/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.facebook.com/BrandLabBySamu" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status">Copiado</div>
+
+<script>
+{
+const ex={name:'Pastelería Dulce Abuela',what:'Pasteles caseros con recetas de familia, hechos a mano en Managua.',who:'Familias que celebran en casa y quieren algo especial sin complicarse.',feel:'Cercanos, cálidos y de confianza, como un pastel de la abuela.',tone:'Sencillo, con cariño, frases cortas, sin exagerar.',never:'el mejor del mercado, calidad premium, no te lo pierdas',diff:'Cada receta tiene una historia familiar detrás.',pillars:'Nuestras recetas y su historia, tips para organizar una celebración, momentos de nuestros clientes'};
+const ids=Object.keys(ex);
+const where={
+ chatgpt:'En ChatGPT: menú lateral › Proyectos › Nuevo proyecto. Abre la configuración del proyecto y pega el ADN en Instrucciones. Cada chat dentro de ese proyecto lo recordará.',
+ claude:'En Claude: Proyectos › Crear proyecto. Pega el ADN en Instrucciones del proyecto. Cada conversación dentro del proyecto lo usará.',
+ gemini:'En Gemini: Gems › Nuevo Gem. Ponle el nombre de tu marca y pega el ADN en Instrucciones. Luego conversa siempre desde ese Gem.',
+ otra:'Si tu IA no tiene proyectos, pega el ADN al inicio de cada conversación nueva antes de pedir cualquier cosa.'};
+let ai='chatgpt';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const val=k=>($(k).value.trim()||ex[k]);
+try{const s=JSON.parse(localStorage.getItem('bl-adn')||'{}');ids.forEach(k=>{if(s[k])$(k).value=s[k]});if(s.ai)ai=s.ai}catch(e){}
+const store=()=>{try{const o={ai};ids.forEach(k=>o[k]=$(k).value);localStorage.setItem('bl-adn',JSON.stringify(o))}catch(e){}};
+let blocks=[];
+function render(){
+ const v={};ids.forEach(k=>v[k]=val(k));
+ const pil=v.pillars.split(',').map(s=>s.trim()).filter(Boolean);
+ const adn=`Eres el asistente de marca de ${v.name}. Antes de responder, recuerda siempre quiénes somos.
+
+QUIÉNES SOMOS: ${v.what}
+PARA QUIÉN EXISTIMOS: ${v.who}
+CÓMO QUEREMOS QUE NOS SIENTAN: ${v.feel}
+CÓMO HABLAMOS: ${v.tone}
+PALABRAS QUE NUNCA USAMOS: ${v.never}
+LO QUE NOS HACE DIFERENTES: ${v.diff}
+NUESTROS PILARES DE CONTENIDO: ${pil.join('; ')}
+
+Reglas:
+- Escribe siempre con nuestro tono y nunca uses las palabras prohibidas.
+- Si algo que te pido no encaja con nuestra marca, dímelo antes de escribirlo.
+- No inventes datos, precios, premios ni testimonios.
+- Si te falta información, pregúntame antes de suponer.`;
+ blocks=[
+  {t:'1. Tu ADN de marca',d:adn,w:where[ai]},
+  {t:'2. Escuchar a tu cliente',d:`Ponte en el lugar de ${v.who.replace(/\.$/,'').toLowerCase()}. ¿Qué les preocupa antes de comprar algo como lo que hacemos? ¿Qué preguntas se hacen, qué miedos tienen y qué los haría elegirnos? Dame 8 respuestas concretas.`,w:'Primero escuchas, después escribes.'},
+  {t:'3. Generar ideas',d:`Con lo que sabes de nuestros clientes, dame 10 ideas de contenido para Instagram de este mes, repartidas entre nuestros pilares: ${pil.join(', ')}. Para cada idea indica el formato (post, carrusel, reel o historia) y la frase de apertura.`,w:'Un mes ordenado por temas que te pertenecen.'},
+  {t:'4. Crear un post con tu voz',d:`Escribe un post para Instagram sobre [tema]. Que suene a ${v.name}: ${v.tone.replace(/\.$/,'').toLowerCase()}. Máximo 120 palabras, una pregunta al final para conversar con la comunidad y sin ninguna de nuestras palabras prohibidas.`,w:'Compáralo con lo que te da un chat vacío.'},
+  {t:'5. Revisar coherencia',d:`Revisa este texto con los 3 filtros de coherencia de marca. Verbal: ¿suena como nosotros? Experiencial: ¿lo que promete es lo que el cliente vive? Visual: ¿qué imagen debería acompañarlo para que se vea como nuestra marca? Señala lo que no encaja y propón una versión mejorada.
+
+[pega aquí tu texto]`,w:'La IA también puede ser tu control de calidad.'}
+ ];
+ $('results').innerHTML=blocks.map((b,i)=>`<div class="out"><div class="outhead"><h3>${esc(b.t)}</h3><button class="copy" type="button" data-c="r${i}">Copiar</button></div><pre>${esc(b.d)}</pre><p class="where">${esc(b.w)}</p></div>`).join('')+`<p class="note" style="margin:0">Consejo: guarda estos textos en tus notas. Tu ADN de marca es un documento vivo que mejora cada vez que escuchas a tus clientes.</p>`;
+}
+const lib={
+ 'Escuchar':[
+  ['Las preguntas de tu cliente','¿Qué preguntas se hace [tu cliente] antes de comprar [tu producto o servicio]? Ordénalas de la más común a la menos común.'],
+  ['Lo que nadie dice','¿Qué frustraciones tiene [tu cliente] con negocios como el mío que casi nadie menciona en redes?'],
+  ['Mirada a la competencia','Analiza cómo comunican normalmente los negocios de [tu categoría] en [tu ciudad]. ¿Qué dicen todos igual y qué espacio queda libre para diferenciarme?'],
+  ['Palabras del cliente','¿Con qué palabras describe [tu cliente] su problema cuando habla con amigos? Quiero hablar como él, no como un anuncio.']],
+ 'Definir tu voz':[
+  ['Encontrar tu tono','Te comparto tres textos que escribí y me gustan: [pega textos]. Describe mi tono de voz en cinco rasgos y dime qué palabras uso con frecuencia.'],
+  ['Palabras prohibidas','Según mi ADN de marca, sugiéreme 10 palabras o frases que no deberían salir nunca en mi comunicación porque me harían sonar genérico.'],
+  ['Tu historia de origen','Hazme 7 preguntas para descubrir la historia de origen de mi marca. Hazlas una por una y espera mi respuesta antes de seguir.'],
+  ['Prueba de identidad','Si mi marca fuera una persona, ¿cómo se vestiría, cómo saludaría y qué nunca haría? Responde según mi ADN.']],
+ 'Generar ideas':[
+  ['Calendario de un mes','Arma un calendario de contenido de 4 semanas con 3 publicaciones por semana, repartidas entre mis pilares. Incluye formato y objetivo de cada pieza.'],
+  ['De una idea, cinco piezas','Toma esta idea: [idea]. Conviértela en un carrusel, un reel, una historia, un post de LinkedIn y un mensaje de WhatsApp para clientes.'],
+  ['Preguntas frecuentes','Convierte las 5 preguntas más comunes de mis clientes en 5 ideas de contenido educativo.'],
+  ['Contenido con causa','Dame 5 ideas de contenido que muestren por qué existimos, no solo lo que vendemos.']],
+ 'Crear contenido':[
+  ['Post con tu voz','Escribe un post sobre [tema] con mi tono. Máximo 120 palabras y una pregunta al final.'],
+  ['Guion de reel','Escribe un guion de reel de 30 segundos sobre [tema]: gancho en los primeros 3 segundos, desarrollo y cierre con invitación a comentar.'],
+  ['Carrusel educativo','Crea un carrusel de 7 láminas que enseñe [tema] a mi cliente. Una idea por lámina, frases cortas, la última con una invitación.'],
+  ['Versión más humana','Reescribe este texto para que suene más cercano y menos a anuncio, sin cambiar el mensaje: [pega texto].']]
+};
+const tips=[
+ ['Primero marca, después herramienta','La IA no te da identidad. Multiplica la que ya definiste, así que invierte primero en saber quién eres.'],
+ ['Un proyecto, no mil chats','Guarda tu ADN en un proyecto o Gem. Así la IA te recuerda y no empiezas de cero cada día.'],
+ ['Escucha antes de escribir','Usa la IA para entender a tu cliente antes de pedirle contenido. Las mejores ideas salen de sus preocupaciones reales.'],
+ ['Tus palabras prohibidas importan','Decirle a la IA cómo no hablas es tan valioso como decirle cómo hablas.'],
+ ['Tú pones la verdad','No publiques datos, testimonios ni resultados que la IA invente. La confianza de tu marca vale más que un post rápido.'],
+ ['Consistencia gana a volumen','Tres temas que repites con sentido construyen más recuerdo que publicar de todo, todos los días.']
+];
+$('tips').innerHTML=tips.map(t=>`<div class="tip"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('');
+const cats=Object.keys(lib);let cat=cats[0];
+function renderLib(){
+ $('tabs').innerHTML=cats.map(c=>`<button type="button" role="tab" aria-selected="${c===cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+ $('lib').innerHTML=lib[cat].map((p,i)=>`<div class="card"><h3>${esc(p[0])}</h3><pre>${esc(p[1])}</pre><button class="copy" type="button" data-c="l${i}">Copiar</button></div>`).join('');
+}
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);toast('Copiado')}catch(e){toast('Selecciona el texto y cópialo manualmente')}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-c]');if(b){const c=b.dataset.c;copyText(c[0]==='r'?blocks[+c.slice(1)].d:lib[cat][+c.slice(1)][1]);return}
+ const a=e.target.closest('[data-ai]');if(a){ai=a.dataset.ai;document.querySelectorAll('#ais button').forEach(x=>x.setAttribute('aria-pressed',x===a));store();render();return}
+ const t=e.target.closest('[data-cat]');if(t){cat=t.dataset.cat;renderLib()}
+});
+$('f').addEventListener('input',()=>{store();render()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('#ais button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ai===ai));
+
+// ---- Registro de entrada ----
+// Pega aquí la URL de tu aplicación web de Google Apps Script (termina en /exec).
+const REGISTRO_URL='https://script.google.com/macros/s/AKfycbzG8VOtPJMqBz82E4n6dY8Nr7BdIW6kwbaM5Sn0-v6dudcmePsFtCQN_-KHHkXH2XOx/exec';
+const gate=$('gate');
+const unlock=()=>{gate.hidden=true;document.body.classList.remove('locked')};
+try{if(localStorage.getItem('bl-registro')==='1')unlock()}catch(e){}
+let modo='nuevo';
+const setModo=m=>{modo=m;document.querySelectorAll('[data-gt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt===m));$('gp-nuevo').hidden=m!=='nuevo';$('gp-volver').hidden=m!=='volver';$('gerr').textContent=''};
+document.querySelectorAll('[data-gt]').forEach(b=>b.addEventListener('click',()=>setModo(b.dataset.gt)));
+const okCorreo=c=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c);
+const entrar=()=>{try{localStorage.setItem('bl-registro','1')}catch(x){}unlock();render()};
+$('gform').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const err=$('gerr'),b=$('gbtn');
+ if(modo==='volver'){
+  const c=$('g-login').value.trim();
+  if(!okCorreo(c)){err.textContent='Escribe el correo con el que te registraste.';return}
+  err.textContent='';b.disabled=true;b.textContent='Verificando...';
+  try{
+   const r=await fetch(REGISTRO_URL+'?correo='+encodeURIComponent(c)).then(x=>x.json());
+   if(r.existe){entrar();return}
+   err.textContent='No encontramos ese correo. Revisa si está bien escrito o regístrate en "Soy nuevo".';
+  }catch(x){err.textContent='No pudimos verificar tu correo. Revisa tu conexión e intenta de nuevo.'}
+  b.disabled=false;b.textContent='Entrar al laboratorio';return;
+ }
+ const d={nombre:$('g-nombre').value.trim(),correo:$('g-correo').value.trim(),telefono:$('g-tel').value.trim(),negocio:$('g-neg').value.trim(),consentimiento:$('g-ok').checked,web:$('g-web').value,origen:'Lab RIC 2026'};
+ if(!d.nombre||!d.correo||!d.telefono||!d.negocio){err.textContent='Completa los cuatro campos para entrar.';return}
+ if(!okCorreo(d.correo)){err.textContent='Revisa tu correo, parece incompleto.';return}
+ if(d.telefono.replace(/\D/g,'').length<8){err.textContent='Revisa tu teléfono, debe tener al menos 8 dígitos.';return}
+ if(!d.consentimiento){err.textContent='Para entrar necesitamos tu autorización para guardar tus datos.';return}
+ err.textContent='';b.disabled=true;b.textContent='Entrando...';
+ try{await fetch(REGISTRO_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})}catch(x){}
+ if(!$('name').value)$('name').value=d.negocio;
+ entrar();
+});
+render();renderLib();
+}
+</script>
+</body>
+</html>
