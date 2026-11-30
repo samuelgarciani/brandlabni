@@ -386,12 +386,17 @@ document.querySelectorAll('#ais button').forEach(x=>x.setAttribute('aria-pressed
 const REGISTRO_URL='https://script.google.com/macros/s/AKfycbzG8VOtPJMqBz82E4n6dY8Nr7BdIW6kwbaM5Sn0-v6dudcmePsFtCQN_-KHHkXH2XOx/exec';
 const gate=$('gate');
 const unlock=()=>{gate.hidden=true;document.body.classList.remove('locked')};
-try{if(localStorage.getItem('bl-registro')==='1')unlock()}catch(e){}
+// La verificación se pide en cada visita: nada abre el laboratorio al cargar la página.
+// Al salir se bloquea y, si el navegador la recupera con "Atrás", se recarga desde cero.
+addEventListener('pagehide',()=>{gate.hidden=false;document.body.classList.add('locked')});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 let modo='nuevo';
 const setModo=m=>{modo=m;document.querySelectorAll('[data-gt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.gt===m));$('gp-nuevo').hidden=m!=='nuevo';$('gp-volver').hidden=m!=='volver';$('gerr').textContent=''};
 document.querySelectorAll('[data-gt]').forEach(b=>b.addEventListener('click',()=>setModo(b.dataset.gt)));
+// Esta marca solo elige la pestaña "Ya me registré" para quien vuelve; no da acceso.
+try{if(localStorage.getItem('bl-registro')==='1')setModo('volver')}catch(e){}
 const okCorreo=c=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c);
-const entrar=()=>{try{localStorage.setItem('bl-registro','1')}catch(x){}unlock();render()};
+const entrar=()=>{try{localStorage.setItem('bl-registro','1')}catch(x){}$('gform').reset();$('gbtn').disabled=false;$('gbtn').textContent='Entrar al laboratorio';unlock();render()};
 $('gform').addEventListener('submit',async e=>{
  e.preventDefault();
  const err=$('gerr'),b=$('gbtn');
@@ -400,7 +405,7 @@ $('gform').addEventListener('submit',async e=>{
   if(!okCorreo(c)){err.textContent='Escribe el correo con el que te registraste.';return}
   err.textContent='';b.disabled=true;b.textContent='Verificando...';
   try{
-   const r=await fetch(REGISTRO_URL+'?correo='+encodeURIComponent(c)).then(x=>x.json());
+   const r=await fetch(REGISTRO_URL+'?correo='+encodeURIComponent(c),{cache:'no-store'}).then(x=>x.json());
    if(r.existe){entrar();return}
    err.textContent='No encontramos ese correo. Revisa si está bien escrito o regístrate en "Soy nuevo".';
   }catch(x){err.textContent='No pudimos verificar tu correo. Revisa tu conexión e intenta de nuevo.'}
