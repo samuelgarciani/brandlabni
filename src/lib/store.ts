@@ -40,12 +40,24 @@ export async function incrCount(key: string, delta: 1 | -1): Promise<number> {
   return next;
 }
 
-export async function getList<T>(key: string): Promise<T[]> {
-  if (hasKv) {
-    const items = await kv.lrange<string>(key, 0, -1);
-    return items.map((item) => JSON.parse(item) as T);
+/**
+ * The KV client already JSON-parses each stored entry, so items come back as
+ * objects; parsing them again threw and turned every post with comments into
+ * a 500. Accept both shapes, and drop an unreadable entry instead of failing
+ * the whole list.
+ */
+function readItem<T>(item: unknown): T[] {
+  if (typeof item !== "string") return item == null ? [] : [item as T];
+  try {
+    return [JSON.parse(item) as T];
+  } catch {
+    return [];
   }
-  return (memoryLists.get(key) ?? []).map((item) => JSON.parse(item) as T);
+}
+
+export async function getList<T>(key: string): Promise<T[]> {
+  const items: unknown[] = hasKv ? await kv.lrange<unknown>(key, 0, -1) : (memoryLists.get(key) ?? []);
+  return items.flatMap((item) => readItem<T>(item));
 }
 
 export async function pushToList<T>(key: string, item: T, maxLength = 200): Promise<void> {

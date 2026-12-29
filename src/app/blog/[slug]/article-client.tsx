@@ -360,7 +360,7 @@ export function ArticleClient({ article }: { article: Article }) {
                 </button>
                 <span className="inline-flex items-center gap-2 t-body-sm text-body-muted">
                   <Icon name="comment" size={16} />
-                  {comments ? comments.length : "···"} comentarios
+                  {comments ? comments.length : "···"} {comments?.length === 1 ? "comentario" : "comentarios"}
                 </span>
               </div>
 
@@ -404,7 +404,7 @@ export function ArticleClient({ article }: { article: Article }) {
 
               <div className="mt-14">
                 <h2 className="t-title-sm text-navy">
-                  {comments ? comments.length : "···"} comentarios
+                  {comments ? comments.length : "···"} {comments?.length === 1 ? "comentario" : "comentarios"}
                 </h2>
 
                 <form onSubmit={submitComment} className="mt-5 rounded-[16px] border border-ink/10 bg-white p-5">
