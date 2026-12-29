@@ -293,11 +293,20 @@ export function ArticleClient({ article }: { article: Article }) {
                                 <div className="t-body-sm font-bold text-navy">{row[0]}</div>
                               )}
                               <div className="mt-2 flex flex-col gap-1">
-                                {block.headers.slice(primaryCols).map((header, headerIndex) => (
-                                  <span key={header} className="t-meta text-body-muted">
-                                    {header}: <strong className="tnum text-navy">{row[headerIndex + primaryCols]}</strong>
-                                  </span>
-                                ))}
+                                {block.headers.slice(primaryCols).map((header, headerIndex) => {
+                                  const value = row[headerIndex + primaryCols];
+                                  // An empty cell is a space for the reader to fill in (worksheet tables).
+                                  return value ? (
+                                    <span key={header} className="t-meta text-body-muted">
+                                      {header}: <strong className="tnum text-navy">{value}</strong>
+                                    </span>
+                                  ) : (
+                                    <span key={header} className="t-meta text-body-muted">
+                                      {header}:
+                                      <span aria-hidden className="mb-1 block h-7 border-b border-dashed border-ink/25" />
+                                    </span>
+                                  );
+                                })}
                               </div>
                             </div>
                           ))}
@@ -318,7 +327,9 @@ export function ArticleClient({ article }: { article: Article }) {
                                 <tr key={row.join("|")} className="border-t border-ink/10">
                                   {row.map((cell, cellIndex) => (
                                     <td key={cellIndex} className="px-4 py-3 align-top text-body-ink">
-                                      {cell}
+                                      {cell || (
+                                        <span aria-hidden className="block h-6 min-w-[9rem] border-b border-dashed border-ink/25" />
+                                      )}
                                     </td>
                                   ))}
                                 </tr>

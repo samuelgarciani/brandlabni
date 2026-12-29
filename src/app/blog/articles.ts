@@ -22,6 +22,154 @@ export type Article = {
 /** Newest first — the feed relies on this order. */
 export const articles: Article[] = [
   {
+    slug: "volvamos-al-principio-antes-del-logo-el-proposito",
+    img: "/brand/blog/cover-antes-del-logo.jpg",
+    date: "3 de diciembre de 2026",
+    dateISO: "2026-12-03",
+    readMinutes: 8,
+    cat: "Estrategia de marca",
+    keywords: ["propósito de marca", "branding para emprendedores", "promesa de marca", "cliente ideal", "estrategia de marca"],
+    title: "Volvamos al principio: antes del logo, el propósito",
+    excerpt:
+      "Si estás por empezar un negocio, seguro ya tenés en la cabeza cómo querés que se vea tu logo. Es normal, a todos nos emociona esa parte. Antes de llamar al diseñador, te pido que me acompañés un ratito a **lo que no se ve**, que es justamente lo que hace que una marca dure. Volvamos al principio.",
+    body: [
+      { type: "h2", text: "La tentación de empezar por lo que se ve" },
+      {
+        type: "p",
+        text: "Cuando alguien arranca un negocio, lo primero que quiere tener es el logo. Lo entiendo perfectamente, porque el logo es lo que se puede enseñar, lo que se pone en el rótulo y en la foto de perfil de Instagram. Es la parte de la marca que se siente real.",
+      },
+      {
+        type: "p",
+        text: "El problema aparece unos meses después. El logo está lindo, pero la gente no termina de entender qué hace la empresa o por qué debería elegirla a ella en lugar de a la de la par. Y entonces llega la tentación de cambiarlo, como si el problema estuviera en los colores.",
+      },
+      {
+        type: "p",
+        text: "Cuando eso pasa, la pregunta que hace falta casi nunca es cómo se ve tu marca. Por eso en Brand Lab no diseño nada hasta que el cliente y yo podemos responder **tres preguntas** muy sencillas de decir y muy difíciles de contestar con honestidad. Te las quiero desarrollar una por una, con ejemplos y con algunas pistas para que sepás cuándo tu respuesta está lista.",
+      },
+      { type: "h2", text: "¿Por qué existe tu marca?" },
+      {
+        type: "p",
+        text: "Si le hacés esta pregunta a un dueño de negocio, lo primero que suele salir es lo que vende, algo como “existimos para vender repuestos” o “para dar asesoría contable”. Y está bien, porque eso es lo que hacen, pero **el porqué** está un poco más adentro.",
+      },
+      {
+        type: "p",
+        text: "Te pongo un ejemplo. Imaginá una pastelería casera que vende pasteles para cumpleaños. Si le preguntás por qué existe, lo fácil es decir que para vender pasteles. Pero si la dueña se queda pensando un rato, quizás te cuente que empezó horneando con la receta de su abuela porque en su casa cada celebración giraba alrededor de la mesa. Ahí ya aparece algo distinto, una marca que existe para que las familias celebren como en casa. Ese porqué cambia la forma en que atiende a cada cliente y hasta las fotos que publica.",
+      },
+      {
+        type: "p",
+        text: "Yo mismo tuve que hacerme esta pregunta antes de lanzar Brand Lab. Llevaba más de 16 años dentro de empresas viendo negocios que invertían en publicidad sin tener clara la dirección de su marca, y entendí que mi porqué estaba ahí, en ayudar a que las marcas dejen de competir solo por precio y empiecen a ser elegidas por lo que significan.",
+      },
+      {
+        type: "p",
+        text: "Si no sabés por dónde empezar, completá esta frase sin pensarlo demasiado: mi marca existe para... y después leé lo que escribiste en voz alta. Si suena a lo que vendés, seguí escarbando.",
+      },
+      {
+        type: "p",
+        text: "Esto que parece filosofía tiene efectos muy concretos en el negocio. Kantar analizó durante doce años, de 2006 a 2018, el valor de las marcas de su ranking BrandZ, y encontró que las marcas con un **propósito fuerte** hicieron crecer su valor un 175 %, más del doble que las marcas con un propósito débil. Cuando una marca sabe para qué existe, toma mejores decisiones y la gente lo nota.",
+      },
+      {
+        type: "p",
+        text: "Tu respuesta está lista cuando se entiende sin explicación y te sirve para decidir algo difícil. Si le cambiás el nombre de tu negocio por el de la competencia y la frase sigue funcionando, todavía es demasiado genérica.",
+      },
+      { type: "h2", text: "¿A quién le querés cambiar el día?" },
+      {
+        type: "p",
+        text: "Esta pregunta me encanta porque obliga a ponerle cara al cliente. Cuando un negocio dice que su público es “todo el mundo”, en realidad está diciendo que todavía no sabe a quién le habla, y una marca que le habla a todos termina sin que nadie la sienta propia.",
+      },
+      {
+        type: "p",
+        text: "Volvamos a la pastelería. Su cliente podría ser una mamá que trabaja todo el día y quiere que el cumpleaños de su hija salga bien sin tener que hornear ella. Esa mamá tiene un miedo muy concreto, que el pastel no llegue a tiempo o que no alcance para todos. Si la marca entiende eso, ya sabe qué contar en sus redes y qué prometer en cada pedido.",
+      },
+      {
+        type: "p",
+        text: "Por eso hablo de **cambiarle el día a alguien**. Pensá en una persona concreta, con nombre y con una rutina, y preguntate qué parte de su día se vuelve más fácil o más bonita gracias a vos. Cuando lo tenés claro, cada decisión de marca se vuelve más sencilla, desde el tono con el que escribís hasta el lugar donde aparecés.",
+      },
+      {
+        type: "p",
+        text: "Un error muy común es describir al cliente solo con datos, como “mujeres de 25 a 45 años de Managua”. Esa información sirve para pautar en redes, pero no te dice nada de cómo vive esa persona. Lo que de verdad te ayuda a construir marca es entender qué le preocupa y qué la haría sentir aliviada.",
+      },
+      {
+        type: "p",
+        text: "Un ejercicio que te recomiendo es conversar con tres o cuatro de tus mejores clientes y preguntarles por qué te eligieron la primera vez y por qué volvieron. Escuchá las palabras exactas que usan. Muchas veces ahí aparece algo que vos ni siquiera habías notado de tu propio negocio, y que termina siendo lo más valioso que tenés.",
+      },
+      {
+        type: "p",
+        text: "Tu respuesta está lista cuando podés describir a esa persona como si fuera alguien que conocés de verdad, y cuando sabés qué cambia en su día después de comprarte.",
+      },
+      { type: "h2", text: "¿Qué promesa cumplís siempre?" },
+      {
+        type: "p",
+        text: "La tercera pregunta es la que más cuesta, porque habla de compromiso. Una **promesa de marca** es eso que tu cliente puede esperar de vos todas las veces, aunque sea un lunes complicado y aunque ese día te falte gente.",
+      },
+      {
+        type: "p",
+        text: "Para la pastelería, la promesa podría ser algo tan concreto como “tu pastel llega a tiempo y alcanza para todos”. Parece sencillo, y justamente por eso funciona, porque es algo que la mamá del ejemplo puede comprobar en su propia fiesta. Cuando lo cumplís una y otra vez, ella empieza a recomendarte sin que se lo pidas, y ahí tu marca empieza a crecer de verdad.",
+      },
+      {
+        type: "p",
+        text: "Yo lo viví como cliente antes de vivirlo como brander. Hay marcas que llevo conectadas a momentos muy míos porque cumplieron lo que prometieron justo cuando las necesitaba, y por eso las recomiendo con gusto. Eso es lo que quiero que tu cliente sienta con tu marca.",
+      },
+      {
+        type: "p",
+        text: "Mi consejo es que escribás una sola promesa y que sea algo que puedas cumplir hoy, con lo que tenés.",
+      },
+      {
+        type: "quote",
+        text: "Prometer de más es la forma más rápida de perder la confianza que tanto cuesta ganar.",
+      },
+      {
+        type: "p",
+        text: "La **confianza** vale mucho más de lo que parece. En su estudio In Brands We Trust? de 2019, con 16.000 personas en ocho países, Edelman encontró que solo el 34 % confía en la mayoría de las marcas que compra. También encontró que quienes sí confían en una marca tienen más del doble de probabilidad de comprar sus productos nuevos, un 53 % frente a un 25 %. Cada promesa cumplida va sumando a esa confianza, y cada promesa rota la resta.",
+      },
+      {
+        type: "p",
+        text: "Para probar tu promesa, hacete dos preguntas. La primera es si tu cliente la puede comprobar con sus propios ojos, porque “calidad” o “excelencia” suenan bien pero nadie las puede medir en su experiencia. La segunda es si la cumplís hoy, en un día normal, sin depender de que todo salga perfecto.",
+      },
+      {
+        type: "p",
+        text: "Tu promesa está lista cuando responde a esas dos preguntas con un sí, y cuando tu equipo la puede repetir sin leerla.",
+      },
+      { type: "h2", text: "Cuando ya tenés las respuestas" },
+      {
+        type: "p",
+        text: "Te propongo un ejercicio para esta semana. Buscá una hora tranquila, sin el celular cerca, y llená esta tabla con tus propias palabras, como si se lo estuvieras contando a un amigo en una cena. No busqués frases bonitas. Lo importante es que lo que escribás sea verdad y que lo puedas sostener en el tiempo.",
+      },
+      {
+        type: "table",
+        headers: ["Pregunta", "Tu respuesta", "Cómo probarla"],
+        rows: [
+          [
+            "¿Por qué existe tu marca?",
+            "",
+            "Cambiá tu nombre por el de tu competencia. Si la frase sigue funcionando, seguí escarbando.",
+          ],
+          [
+            "¿A quién le querés cambiar el día?",
+            "",
+            "Describí a esa persona con nombre y rutina, y escribí qué cambia en su día después de comprarte.",
+          ],
+          [
+            "¿Qué promesa cumplís siempre?",
+            "",
+            "Tu cliente la puede comprobar y vos la cumplís en un día normal.",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "Cuando terminés, hacete una última pregunta que uso mucho con mis clientes: si tu negocio cerrara mañana, ¿qué extrañarían tus clientes que no encontrarían en otro lado? Si tu respuesta a esa pregunta se parece a lo que escribiste en la tabla, vas por muy buen camino.",
+      },
+      {
+        type: "p",
+        text: "Con esas respuestas en la mano, **el logo deja de ser una adivinanza**. El diseñador sabe qué tiene que transmitir, y vos tenés claro qué contar cada vez que hablás de tu negocio. Ahí sí vale la pena invertir en cómo se ve tu marca, porque ya sabés qué tiene que decir.",
+      },
+      {
+        type: "p",
+        text: "Y como estamos a pocos días de cerrar el año, en el próximo artículo te cuento cómo convertir estas respuestas en tu plan de marca para 2027.",
+      },
+    ],
+  },
+  {
     slug: "vender-hoy-o-construir-marca-se-pueden-hacer-las-dos",
     img: "/brand/blog/cover-vender-y-construir.jpg",
     date: "27 de noviembre de 2026",
