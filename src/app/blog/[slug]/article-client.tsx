@@ -259,6 +259,14 @@ export function ArticleClient({ article }: { article: Article }) {
                     return (
                       <ListTag key={key} className="flex flex-col gap-3 pl-1">
                         {block.items.map((item) => {
+                          if (block.checklist) {
+                            return (
+                              <li key={item.slice(0, 40)} className="flex gap-3">
+                                <span aria-hidden className="mt-[5px] h-4 w-4 shrink-0 rounded-[4px] border-2 border-orange" />
+                                <span>{renderInline(item)}</span>
+                              </li>
+                            );
+                          }
                           const [lead, rest] = splitLeadIn(item);
                           return (
                             <li key={item.slice(0, 40)} className="flex gap-3">

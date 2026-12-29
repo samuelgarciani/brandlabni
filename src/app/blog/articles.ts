@@ -2,7 +2,8 @@ export type ContentBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "quote"; text: string }
-  | { type: "list"; items: string[]; ordered?: boolean }
+  /** `checklist` shows an empty box per item, for lists the reader ticks off. */
+  | { type: "list"; items: string[]; ordered?: boolean; checklist?: boolean }
   | { type: "table"; headers: string[]; rows: string[][]; primaryColumns?: number };
 
 export type Article = {
@@ -21,6 +22,114 @@ export type Article = {
 
 /** Newest first — the feed relies on this order. */
 export const articles: Article[] = [
+  {
+    slug: "antes-de-cerrar-2026-tu-plan-de-marca-2027",
+    img: "/brand/blog/cover-plan-de-marca-2027.jpg",
+    date: "20 de diciembre de 2026",
+    dateISO: "2026-12-20",
+    readMinutes: 6,
+    cat: "Estrategia de marca",
+    keywords: ["plan de marca", "propósito de marca", "posicionamiento de marca", "mensajes clave", "calendario de contenido"],
+    title: "Antes de cerrar 2026: lo que necesitás para crear tu plan de marca 2027",
+    excerpt:
+      "“Ya casi se acaba el año y siento que no hice nada por mi marca.” Así empezaba un post que publiqué hace unos días, y sé que es una sensación que **muchos emprendedores** cargan en estas fechas.",
+    body: [
+      {
+        type: "p",
+        text: "Diciembre tiene esa costumbre de ponernos frente al espejo. Entre los cierres de caja y las compras de última hora, aparece la sensación de que el año se nos fue apagando incendios y que la marca quedó para después. Si te sentís así, te quiero decir algo con cariño: **todavía estás a tiempo**, y no necesitás hacerlo todo esta semana.",
+      },
+      { type: "h2", text: "Tres cosas que todavía estás a tiempo de hacer" },
+      {
+        type: "p",
+        text: "En aquel post propuse tres pasos pequeños, y hoy te los quiero contar con más calma porque son la base de todo lo que viene después.",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Mirá tu marca. Antes de planificar nada, sentate un rato a ver tu marca como la ve un cliente que recién te descubre. Abrí tu Instagram junto a tu perfil de WhatsApp Business y preguntate si los dos parecen venir de la misma empresa. Muchas veces uno descubre que cada canal cuenta una historia distinta, y esa es información valiosísima para arrancar el año.",
+          "Elegí una promesa. Si leíste el artículo anterior, ya sabés de qué te hablo. Una sola promesa, concreta y que puedas cumplir desde el primer día de enero. Esa frase va a ser tu brújula cada vez que tengas que decidir qué publicar o cómo atender a alguien.",
+          "Juntá o creá tu identidad. Puede que ya tengas tu logo y tus colores regados en distintos archivos. Juntalos en un solo lugar, aunque sea una carpeta en tu computadora con el logo en sus versiones y los códigos de color. Si todavía no tenés identidad, este es buen momento para planificarla con calma, después de haber respondido para qué existe tu marca.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Ninguno de estos pasos requiere presupuesto, solo un par de horas honestas frente a tu propio negocio.",
+      },
+      { type: "h2", text: "Tu plan de marca 2027 empieza por el propósito" },
+      {
+        type: "p",
+        text: "Con esos tres pasos hechos, ya podés sentarte a armar tu plan. Y lo primero que va en ese plan es tu **propósito**, la respuesta a por qué existe tu marca. No hace falta escribir un manifiesto. Basta con una o dos líneas que te recuerden, en los meses difíciles, para qué te levantás a trabajar.",
+      },
+      { type: "h2", text: "Después, el lugar que querés ocupar" },
+      {
+        type: "p",
+        text: "El **posicionamiento** es el lugar que tu marca quiere ocupar en la mente de tu cliente cuando piensa en lo que vendés. Un ejercicio que me funciona mucho es completar esta frase: cuando alguien necesite ______, quiero que piense en mi marca porque ______.",
+      },
+      {
+        type: "p",
+        text: "Volviendo a la pastelería del artículo anterior, podría quedar algo así: “cuando una familia necesite un pastel para celebrar en casa, quiero que piense en nosotros porque siempre llega a tiempo y sabe a hecho con cariño”. Esa frase la guardás para vos, y te sirve para decir que no a lo que te aleja de ese lugar, aunque parezca una buena oportunidad.",
+      },
+      { type: "h2", text: "Los mensajes que vas a repetir todo el año" },
+      {
+        type: "p",
+        text: "Acá es donde muchas marcas se pierden, porque cada publicación dice algo distinto y al final nadie recuerda nada. Mi recomendación es que elijas pocos **mensajes clave**, entre tres y cinco, y que los repitas con distintas palabras durante todo 2027. Puede darte miedo aburrir a la gente, pero cuando vos ya te cansaste de decir algo, tu cliente apenas empieza a recordarlo.",
+      },
+      {
+        type: "p",
+        text: "Cada mensaje debería salir de tu promesa o de tu propósito. En la pastelería podrían ser “llegamos a tiempo a tu celebración” y “recetas de familia hechas en casa”. Con mensajes así de claros, cada post y cada respuesta por WhatsApp tienen de dónde agarrarse.",
+      },
+      {
+        type: "p",
+        text: "En Brand Lab uso una prueba muy sencilla antes de dar por bueno cualquier mensaje. Me pregunto si **se ve** como la marca dice que es, si **suena** como la marca dice que es y si **se vive** como la marca dice que es. Si alguna respuesta es no, el mensaje todavía necesita trabajo.",
+      },
+      { type: "h2", text: "Un calendario de contenido que te sostenga" },
+      {
+        type: "p",
+        text: "El **calendario** es la parte que todos quieren hacer primero, y por eso lo dejé de último. Cuando ya tenés propósito, posicionamiento y mensajes, planificar contenido deja de ser una lucha diaria por saber qué publicar.",
+      },
+      {
+        type: "p",
+        text: "Mi sugerencia es que arranqués simple. Dividí el año en trimestres y asignale a cada uno un mensaje principal, tomando en cuenta las fechas importantes de tu negocio. Después bajá eso a una frecuencia que realmente puedas sostener.",
+      },
+      {
+        type: "quote",
+        text: "Prefiero mil veces una marca que publica dos veces por semana todo el año a una que publica todos los días en enero y desaparece en marzo.",
+      },
+      {
+        type: "p",
+        text: "Para que no se te escape nada, te dejo la lista que yo mismo revisaría antes de arrancar enero:",
+      },
+      {
+        type: "list",
+        checklist: true,
+        items: [
+          "Revisé cómo se ve mi marca en todos mis canales.",
+          "Escribí por qué existe mi marca en una o dos líneas.",
+          "Tengo claro a quién le quiero cambiar el día.",
+          "Elegí una sola promesa que puedo cumplir siempre.",
+          "Junté mi identidad visual en un solo lugar.",
+          "Completé mi frase de posicionamiento.",
+          "Definí entre tres y cinco mensajes clave.",
+          "Asigné un mensaje principal a cada trimestre de 2027.",
+          "Elegí una frecuencia de publicación que puedo sostener.",
+        ],
+      },
+      { type: "h2", text: "Para cerrar el año con la cabeza tranquila" },
+      {
+        type: "p",
+        text: "Si llegaste hasta acá sintiendo que no hiciste nada por tu marca en 2026, quiero que sepas que leer esto ya es un primer paso. Las marcas fuertes se construyen con **decisiones pequeñas tomadas con constancia**, y la primera puede ser tan sencilla como sentarte esta semana con una hoja en blanco y las preguntas de este artículo.",
+      },
+      {
+        type: "p",
+        text: "Yo voy a estar del otro lado, compartiendo ideas cada semana para que construyamos marcas que significan algo. Feliz cierre de año, y que 2027 te encuentre con una marca más clara.",
+      },
+      {
+        type: "p",
+        text: "Si querés seguir aprendiendo a construir marca, te espero en brandlabni.com.",
+      },
+    ],
+  },
   {
     slug: "10-marcas-cambiaron-su-logo-en-2026-y-casi-ninguna-empezo-de-cero",
     img: "/brand/blog/cover-logos-2026.jpg",
