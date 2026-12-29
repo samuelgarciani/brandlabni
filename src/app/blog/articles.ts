@@ -22,6 +22,105 @@ export type Article = {
 /** Newest first — the feed relies on this order. */
 export const articles: Article[] = [
   {
+    slug: "10-marcas-cambiaron-su-logo-en-2026-y-casi-ninguna-empezo-de-cero",
+    img: "/brand/blog/cover-logos-2026.jpg",
+    date: "11 de diciembre de 2026",
+    dateISO: "2026-12-11",
+    readMinutes: 7,
+    cat: "Tendencias",
+    keywords: ["rebranding", "rediseño de logo", "identidad de marca", "evolución de marca", "estrategia de marca"],
+    title: "10 marcas cambiaron su logo en 2026 y casi ninguna empezó de cero",
+    excerpt:
+      "Cada vez que una marca grande cambia su logo, las redes se llenan de opiniones en cuestión de horas. Pasó este diciembre con Oreo, cuando se filtró su logo nuevo y medio internet salió a decir que ya no tenía personalidad. Yo también me quedo mirando esos antes y después, pero lo que más me interesa está detrás del diseño: **la decisión que alguien tomó en una sala de reuniones** mucho antes de que viéramos el resultado.",
+    body: [
+      {
+        type: "p",
+        text: "Este año armé un carrusel con 10 marcas que actualizaron su logo en 2026, y mientras investigaba cada caso me di cuenta de algo que quiero contarte con calma en este artículo. Casi ninguna empezó de cero. Todas sabían muy bien **qué tenían que conservar**.",
+      },
+      { type: "h2", text: "Cómo leo un rebrand desde Brand Lab" },
+      {
+        type: "p",
+        text: "En mi proceso hay una regla que no negocio: antes de tocar un logo, hago un **diagnóstico**. Me pasa seguido que alguien me escribe diciendo “quiero un logo nuevo”, y cuando empezamos a conversar descubrimos que lo que le está fallando es otra cosa. A veces la marca no sabe qué promete, a veces el cliente la percibe distinto de como el dueño la imagina, y a veces el equipo ni siquiera sabe explicar qué la hace diferente.",
+      },
+      {
+        type: "p",
+        text: "Por eso me gusta pensar en el logo como **la punta del iceberg**. Es lo que todos ven y lo que todos opinan, pero debajo del agua está todo lo que la sostiene, empezando por su propósito y por la forma en que se vive todos los días. Cuando miro estos rebrands con ese lente, cada cambio de logo cuenta una historia de negocio, y eso es lo que te quiero mostrar.",
+      },
+      { type: "h2", text: "Volver al origen: Xbox, Lacoste y Billboard" },
+      {
+        type: "p",
+        text: "El patrón que más se repitió en 2026 fue **el regreso a casa**. En abril, Xbox dejó atrás el logo en blanco y negro que usaba desde 2019 y volvió a una esfera verde brillante, con un efecto casi de vidrio, que recuerda a su primera consola de 2001. Durante años la marca se había vuelto sobria y corporativa, y con este cambio buscó recuperar la personalidad que tenía en sus inicios.",
+      },
+      {
+        type: "p",
+        text: "Lacoste hizo algo parecido ese mismo mes. Junto a Commission Studio cambió su tipografía por una serif hecha a medida, inspirada en sus propios archivos, y le devolvió al cocodrilo la lengua roja del dibujo original. Lo que más me gusta de este caso es el motivo: una encuesta de 2023 mostró que muchos consumidores no sabían que Lacoste es una marca francesa. Ahí había un **problema de percepción**, y la respuesta fue poner su origen en el centro de todo.",
+      },
+      {
+        type: "p",
+        text: "Billboard cerró el año renovando su logo por primera vez en más de una década, y lo hizo cuidando la idea que lo acompaña desde 1966: las letras redondas que evocan un disco de vinilo. La música ya casi no se escucha en vinilos, y aun así la marca entendió que esos círculos son parte de su memoria.",
+      },
+      {
+        type: "p",
+        text: "Los tres casos me confirman algo que repito mucho en mis charlas.",
+      },
+      {
+        type: "quote",
+        text: "Cuando una marca tiene historia, esa historia se convierte en un activo que la competencia no puede copiar, porque nadie más la vivió.",
+      },
+      { type: "h2", text: "Simplificar para la pantalla: Google, Oreo e Instagram" },
+      {
+        type: "p",
+        text: "Otro grupo de marcas se fue por el camino de la **simplicidad**. Google redibujó su wordmark con su tipografía Google Sans Flex, con una G un poco más pequeña y letras minúsculas que ganaron presencia. Casi nadie lo notó cuando apareció en el buscador en mayo, y eso me parece lo más interesante. Su equipo de diseño lo explicó después como una forma de actualizar su identidad para la era de la inteligencia artificial sin perder la familiaridad en la que la gente confía.",
+      },
+      {
+        type: "p",
+        text: "Con Oreo pasó lo contrario, porque su cambio sí se notó. El logo que conocíamos desde 2001, inclinado y con relieve, ahora se para derecho y se ve más plano. Mondelez lo prepara como parte de un relanzamiento global para 2027 que incluye empaques nuevos y más tamaños de producto, así que el logo es apenas la primera pieza visible de una estrategia mucho más grande.",
+      },
+      {
+        type: "p",
+        text: "Instagram también hizo su primer cambio de identidad en diez años. Redibujó su escritura en un trazo más firme y sencillo, y dejó el degradado como un acento de luz en lugar de llenarlo todo con color.",
+      },
+      {
+        type: "p",
+        text: "Si te fijás, las tres marcas viven hoy en pantallas pequeñas, en el ícono de una app o en la esquina de un empaque que ves de pasada en el súper. Ahí un logo claro se reconoce más rápido, y en un mundo con tanta información compitiendo por tu atención, esa **claridad** termina siendo una ventaja.",
+      },
+      { type: "h2", text: "Crecer hasta necesitar una voz propia: Threads, Tinder, Apple Music y KFC" },
+      {
+        type: "p",
+        text: "Hay marcas que cambian su logo porque crecieron y la identidad que tenían ya les quedaba chica. Threads nació muy pegada a Instagram, con su misma tipografía, y en mayo estrenó un logo más grueso e itálico junto a Studio Nari. Su propio equipo contó que la identidad anterior se sentía heredada, y una marca que ya tiene su propia comunidad necesita que la reconozcan por lo que es.",
+      },
+      {
+        type: "p",
+        text: "Tinder hizo en julio su primer gran rebrand en casi una década, con el estudio Porto Rocha. El logo pasó a mayúsculas y la llama quedó más definida, pero el cambio más profundo estuvo en **cómo habla**. Ahora se expresa como una columnista de citas cálida e ingeniosa, y ese tono se nota en todo lo que publica.",
+      },
+      {
+        type: "p",
+        text: "Apple Music, por su parte, lanzó en octubre su primer rebrand desde 2015, y lo llevó hasta el sonido con una nueva firma sonora creada junto al productor Fred again... Me parece un recordatorio precioso de que una marca también se escucha.",
+      },
+      {
+        type: "p",
+        text: "Y KFC rediseñó en junio su identidad global alrededor del bucket, con un Coronel Sanders más cercano. La agencia JKR lo planteó como una manera de sacarle más valor a lo que la marca ya tenía. Cuando la gente ya reconoce un símbolo tuyo, lo inteligente es ponerlo a trabajar.",
+      },
+      { type: "h2", text: "Lo que estos casos le enseñan a tu marca" },
+      {
+        type: "p",
+        text: "En Brand Lab trabajo con un principio que llamo **Adaptación**. La esencia de una marca, su propósito y sus valores se quedan, y lo que evoluciona es la forma en que se expresa según el momento que le toca vivir. Cuando releo estos diez casos, veo ese principio funcionando en marcas que valen miles de millones, y también lo veo aplicable a la panadería de la esquina o al despacho que está empezando.",
+      },
+      {
+        type: "p",
+        text: "Lo que tienen en común Xbox, Lacoste, Google o Oreo es que **antes de cambiar sabían quiénes eran**. Por eso pudieron decidir con calma qué tocar y qué cuidar. Pensalo con tu propia marca. Si cambiaras de logo cada vez que ves una tendencia en redes, en cada cambio perderías un poco de lo que tus clientes ya aprendieron a reconocer.",
+      },
+      {
+        type: "quote",
+        text: "Un logo puede cambiar, pero lo que una marca significa es lo que permanece.",
+      },
+      {
+        type: "p",
+        text: "Si sentís que tu marca necesita una actualización, te invito a empezar por la parte de abajo del iceberg, y de eso justamente te hablo en el próximo artículo, donde volvemos al principio.",
+      },
+    ],
+  },
+  {
     slug: "volvamos-al-principio-antes-del-logo-el-proposito",
     img: "/brand/blog/cover-antes-del-logo.jpg",
     date: "3 de diciembre de 2026",
